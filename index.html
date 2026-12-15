@@ -282,7 +282,7 @@ function jogos() {
   const sel = $('f-time').value;
   const lista = ds.filter(j => !sel || j.mandante === sel || j.visitante === sel).sort((a, b) => b.data.localeCompare(a.data));
   $('j-titulo').textContent = `${ds.length} jogos decididos depois dos 75' em ${ano}`;
-  $('jogos').innerHTML = lista.map(j => `<div class="jogo"><div class="tg">${esc(j.tipo)}</div><div class="pl"><span>${esc(nome(j.mandante))} x ${esc(nome(j.visitante))}</span><span>${j.placar[0]} x ${j.placar[1]}</span></div>
+  $('jogos').innerHTML = lista.map(j => `<div class="jogo">${j.tipo ? `<div class="tg">${esc(j.tipo)}</div>` : ''}<div class="pl"><span>${esc(nome(j.mandante))} x ${esc(nome(j.visitante))}</span><span>${j.placar[0]} x ${j.placar[1]}</span></div>
     <div class="m">${dataBR(j.data)}${j.rodada ? ` · ${j.rodada}ª rodada` : ''} · aos 75': ${j.placar75[0]} x ${j.placar75[1]} · <b>${j.gols_fim.map(g => esc(g.replace(' M', ' (' + nome(j.mandante) + ')').replace(' V', ' (' + nome(j.visitante) + ')'))).join(', ')}</b></div></div>`).join('');
 }
 
@@ -315,7 +315,7 @@ function cabecalho() {
   document.querySelectorAll('.texto p').forEach(p => { p.innerHTML = p.innerHTML.replace('${N}', jogos.toLocaleString('pt-BR')); });
 }
 
-fetch('dados.json').then(r => r.json()).then(d => {
+fetch('dados.json', {cache: 'no-cache'}).then(r => r.json()).then(d => {
   D = d;
   $('atualizado').textContent = 'Atualizado em ' + dataBR(d.gerado_em);
   $('f-time').addEventListener('input', jogos);
