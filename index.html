@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pontos no fim do jogo</title>
+<meta name="description" content="O que acontece depois dos 75 minutos na Série A: pontos ganhos e perdidos no fim, viradas e se saber fechar jogo é habilidade ou sorte.">
+<meta name="claude:search" content="Pontos no fim do jogo na Série A de 2020 a 2026: quantos pontos cada time ganhou ou perdeu depois dos 75 minutos, pontos deixados escapar quando vencia, viradas sofridas e conquistadas, gols por faixa de minuto e acréscimos, e um teste de se fechar jogo é habilidade ou sorte. Gols com minuto do Sofascore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1210;--surface:#141d1a;--line:#26332e;--fg:#eaf1ee;--muted:#9bada6;--accent:#43c493;--hot:#ff8f6b;--warn:#f2c14e;--late:#b48cff;
+--display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px)}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.topo{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);padding-top:18px}
+.topo a{color:var(--muted);text-decoration:none}
+header h1{font-size:clamp(34px,5vw,52px);max-width:24ch;margin-top:18px}
+header p,.intro{color:var(--muted);max-width:68ch;margin:12px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:18px 44px;margin-top:22px}
+.kpis b{display:block;font:700 44px/1 var(--display)}
+.kpis span{font-size:14px;color:var(--muted);max-width:28ch;display:block}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);margin-top:20px;align-items:start}
+@media(max-width:900px){.duas,.hero{grid-template-columns:minmax(0,1fr)}}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.painel h3{font-size:24px}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 12px}
+.botoes{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 6px}
+.botoes button{font:600 15px var(--body);min-height:40px;min-width:56px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.botoes button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible,select:focus-visible,th:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.fixo{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}
+.fixo .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fixo .botoes{margin:0}
+.fixo span{font-size:14px;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+svg text{font:12px var(--body);fill:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font:600 13px var(--body);color:var(--muted);text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;vertical-align:bottom}
+th:hover{color:var(--fg)}
+td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+td.d{font-weight:600}
+.pos{color:var(--accent)}.neg{color:var(--hot)}.mut{color:var(--muted)}
+.mini{display:inline-block;width:70px;height:10px;position:relative;vertical-align:middle;margin-left:8px}
+.mini i{position:absolute;top:0;height:10px;border-radius:2px}
+.mini b{position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--fg);opacity:.4}
+.barras{display:grid;gap:2px}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:14px;padding:2px 0}
+.br .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.trilho{position:relative;height:16px}
+.trilho .bar{position:absolute;top:2px;height:12px;border-radius:3px}
+.trilho .zero{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--fg);opacity:.4}
+.filtro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.filtro select{font:16px var(--body);min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.jogos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.jogo{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.jogo .pl{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.jogo .pl span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.jogo .m{color:var(--muted);font-size:13px;margin-top:4px}
+.jogo .m b{color:var(--late);font-weight:600}
+.texto{max-width:72ch}
+.texto p,.texto li{margin:10px 0}
+.nota{font-size:14px;color:var(--muted)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px 4px}.esconde{display:none}.br{grid-template-columns:110px minmax(0,1fr) 54px}.mini{display:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="topo"><a href="https://1921riuler.github.io/">@1921riuler</a><span id="atualizado"></span></div>
+  <h1 id="manchete">Pontos no fim do jogo</h1>
+  <p>O que acontece depois dos 75 minutos na Série A, de 2020 a 2026: quem ganha e quem perde pontos no fim, quem deixa escapar vitórias e se "saber fechar jogo" se repete de um turno para o outro.</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<div class="fixo"><div class="wrap"><span>Temporada</span><div class="botoes" id="anos" role="group" aria-label="Escolher temporada"></div></div></div>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="t-titulo">Quem ganha e quem perde no fim</h2>
+  <p class="intro">"Aos 75'" são os pontos se o jogo acabasse ali. "Acima do esperado" compara os pontos reais com o que times no mesmo placar e mando costumam fazer a partir dos 75', usando as outras temporadas. Clique no cabeçalho para ordenar.</p>
+  <div class="scroll" style="margin-top:14px"><table id="tab"></table></div>
+  <p class="nota">Perdidos vencendo aos 75': pontos que escaparam em jogos em que o time vencia aos 75'. Perdidos na frente: em jogos em que esteve na frente em qualquer momento. Viradas: jogos perdidos depois de estar na frente (sofridas) e ganhos depois de estar atrás (feitas).</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="hero">
+   <div class="painel">
+    <h3>Gols por faixa de minuto</h3>
+    <p class="sub" id="g-sub"></p>
+    <div id="faixas"></div>
+   </div>
+   <div class="painel">
+    <h3>Os números da temporada</h3>
+    <p class="sub">Liga inteira.</p>
+    <div id="liga-num"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Habilidade ou sorte?</h2>
+  <p class="intro">Se existisse "time que sabe fechar jogo", quem rendeu acima do esperado no 1º turno repetiria no 2º. Cada ponto é um time numa temporada. À esquerda, o rendimento depois dos 75'; à direita, os pontos até os 75', que dependem da força do time.</p>
+  <div class="duas">
+   <div class="painel"><h3>Depois dos 75': pontos acima do esperado</h3><p class="sub" id="h1-sub"></p><div id="h1"></div></div>
+   <div class="painel"><h3>Até os 75': pontos</h3><p class="sub" id="h2-sub"></p><div id="h2"></div></div>
+  </div>
+  <div class="texto" id="hab-texto" style="margin-top:16px"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="j-titulo">Jogos decididos depois dos 75'</h2>
+  <p class="intro">Jogos cujo resultado mudou depois dos 75 minutos: viradas, empates arrancados no fim e vitórias que escaparam. Em roxo, os gols do fim.</p>
+  <div class="filtro"><label for="f-time">Time</label><select id="f-time"></select></div>
+  <div class="jogos" id="jogos"></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="duas">
+   <div>
+    <h2>2020 a 2026 somados</h2>
+    <p class="intro">Pontos acima do esperado depois dos 75', somando todas as temporadas na Série A (entre parênteses). No topo ficam os times mais fortes: quem tem elenco melhor segura mais vantagens, e a régua não desconta a força do time.</p>
+    <div class="barras" id="hist" style="margin-top:16px"></div>
+   </div>
+   <div class="texto">
+    <h2>Como funciona</h2>
+    <p>Os gols e os minutos vêm do Sofascore: ${N} jogos da Série A de 2020 a 2026. Em todos, a soma dos gols bate com o placar final; um jogo sem a lista de gols (Fortaleza x Atlético-MG de 2021) ficou de fora.</p>
+    <p>Para cada time e jogo, o placar aos 75' (gols até o minuto 75) vira um estado: vencendo por 1, por 2 ou mais, empatando, perdendo por 1, por 2 ou mais, em casa ou fora. Os pontos esperados são a média de pontos que times nesse estado fizeram nas <b>outras</b> temporadas. Assim, um time não é comparado consigo mesmo.</p>
+    <p>O teste de habilidade divide a temporada de cada time em duas metades (por data) e mede a correlação entre elas, com intervalo de 90% por reamostragem. Também compara o espalhamento real entre os times com o que o acaso sozinho produziria, sorteando o resultado de cada jogo a partir do placar aos 75'.</p>
+    <p>Código: <a href="https://github.com/1921riuler/base-futebol-br/tree/main/analises/fim_de_jogo">base-futebol-br/analises/fim_de_jogo</a>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">Gols e minutos: Sofascore. Série A de 2020 a 2026. Feito por <a href="https://1921riuler.github.io/">@1921riuler</a>.</div>
+</footer>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d = 1) => v == null ? '–' : v.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const sinal = (v, d = 1) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + num(Math.abs(v), d);
+const cls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
+const pct = v => num(v * 100, 0) + '%';
+const dataBR = s => s.split('-').reverse().join('/');
+const CURTO = {'Red Bull Bragantino': 'Bragantino', 'Atlético Mineiro': 'Atlético-MG', 'Sport Recife': 'Sport', 'Vasco da Gama': 'Vasco',
+  'América Mineiro': 'América-MG', 'Atlético Goianiense': 'Atlético-GO'};
+const nome = t => CURTO[t] || t;
+let D, ano = 2026, ordem = {k: 'extra', asc: false};
+
+function anos() {
+  const lista = Object.keys(D.liga).map(Number);
+  $('anos').innerHTML = lista.map(a => `<button type="button" data-a="${a}" aria-pressed="${a === ano}">${a}</button>`).join('');
+  $('anos').querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    ano = +b.dataset.a;
+    $('anos').querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b));
+    porAno();
+  }));
+}
+
+function tabela() {
+  const cols = [['time', 'Time'], ['pontos', 'Pontos'], ['pontos75', "Aos 75'"], ['saldo_fim', "Depois dos 75'"], ['extra', 'Acima do esperado'],
+    ['perdidos_vencendo75', "Perdidos vencendo aos 75'"], ['perdidos_na_frente', 'Perdidos na frente'], ['viradas_sofridas', 'Viradas sofridas'], ['viradas_feitas', 'Viradas feitas']];
+  const esconde = new Set(['pontos75', 'perdidos_na_frente']);
+  const ls = D.times.filter(t => t.ano === ano).sort((p, q) => {
+    const a = p[ordem.k], b = q[ordem.k];
+    const v = typeof a === 'string' ? nome(a).localeCompare(nome(b), 'pt') : a - b;
+    return ordem.asc ? v : -v;
+  });
+  const m = Math.max(...D.times.map(t => Math.abs(t.extra)));
+  $('tab').innerHTML = `<thead><tr>${cols.map(([k, n]) => `<th tabindex="0" class="${esconde.has(k) ? 'esconde' : ''}" data-k="${k}" aria-sort="${ordem.k === k ? (ordem.asc ? 'ascending' : 'descending') : 'none'}">${n}${ordem.k === k ? (ordem.asc ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>` +
+    ls.map(t => {
+      const w = Math.abs(t.extra) / m * 35;
+      return `<tr><td>${esc(nome(t.time))}</td><td>${t.pontos}</td><td class="esconde">${t.pontos75}</td><td class="${cls(t.saldo_fim)}">${sinal(t.saldo_fim, 0)}</td>
+      <td class="d ${cls(t.extra)}">${sinal(t.extra)}<span class="mini"><b></b><i style="left:${t.extra >= 0 ? 50 : 50 - w}%;width:${w}%;background:${t.extra >= 0 ? 'var(--accent)' : 'var(--hot)'}"></i></span></td>
+      <td>${t.perdidos_vencendo75} <span class="mut">em ${t.jogos_vencendo75}</span></td><td class="esconde">${t.perdidos_na_frente}</td><td>${t.viradas_sofridas}</td><td>${t.viradas_feitas}</td></tr>`;
+    }).join('') + '</tbody>';
+  $('tab').querySelectorAll('th').forEach(th => {
+    const ordenar = () => {
+      const k = th.dataset.k;
+      ordem = {k, asc: ordem.k === k ? !ordem.asc : k === 'time'};
+      tabela();
+      $('tab').querySelector(`th[data-k="${k}"]`).focus();
+    };
+    th.addEventListener('click', ordenar);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ordenar(); } });
+  });
+}
+
+function faixas() {
+  const L = D.liga[ano];
+  const rot = ["1'–15'", "16'–30'", "31'–45'", "45'+", "46'–60'", "61'–75'", "76'–90'", "90'+"];
+  const v = [L.faixas[0], L.faixas[1], L.faixas[2], L.acr_1t, L.faixas[3], L.faixas[4], L.faixas[5], L.acr_2t];
+  const W = 640, H = 260, l = 36, r = 8, t = 18, b = 30, max = Math.max(...Object.values(D.liga).flatMap(x => [...x.faixas, x.acr_1t, x.acr_2t]));
+  const bw = (W - l - r) / v.length;
+  const Y = x => H - b - x / max * (H - t - b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gols por faixa de minuto em ${ano}">`;
+  for (let g = 0; g <= max; g += 50) s += `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#26332e"/><text x="${l - 6}" y="${Y(g) + 4}" text-anchor="end">${g}</text>`;
+  v.forEach((x, i) => {
+    const fim = i >= 6, acr = i === 3 || i === 7;
+    s += `<rect x="${l + i * bw + 6}" y="${Y(x)}" width="${bw - 12}" height="${Y(0) - Y(x)}" rx="3" fill="${fim ? '#b48cff' : '#43c493'}" fill-opacity="${acr ? .6 : 1}"/>
+      <text x="${l + i * bw + bw / 2}" y="${Y(x) - 5}" text-anchor="middle" style="fill:#eaf1ee">${x}</text>
+      <text x="${l + i * bw + bw / 2}" y="${H - 10}" text-anchor="middle">${rot[i]}</text>`;
+  });
+  s += '</svg>';
+  $('faixas').innerHTML = s;
+  $('g-sub').textContent = `${L.gols} gols em ${L.jogos} jogos. Em roxo, depois dos 75': ${pct(L.pct_gols_fim)} dos gols. As faixas de acréscimo ficam mais claras.`;
+}
+
+function ligaNum() {
+  const L = D.liga[ano];
+  $('liga-num').innerHTML = [
+    [L.jogos_mudaram_depois75, `jogos mudaram de resultado depois dos 75' (${pct(L.jogos_mudaram_depois75 / L.jogos)})`],
+    [L.jogos_mudaram_acrescimos, 'jogos mudaram de resultado nos acréscimos do 2º tempo'],
+    [pct(L.vencendo_por_1_aos75_venceu), "dos times que venciam por 1 gol aos 75' ganharam o jogo"],
+    [L.acrescimo_medio_2t == null ? '–' : num(L.acrescimo_medio_2t) + ' min', 'de acréscimo médio no 2º tempo'],
+  ].map(([b, s]) => `<div style="margin:0 0 14px"><b style="display:block;font:700 36px/1 var(--display)">${b}</b><span class="sub">${s}</span></div>`).join('');
+}
+
+function dispersao(el, pares, ix, iy, rotulo) {
+  const W = 420, H = 320, l = 40, r = 10, t = 10, b = 38;
+  const xs = pares.map(p => p[ix]), ys = pares.map(p => p[iy]);
+  const lo = Math.floor(Math.min(...xs, ...ys)), hi = Math.ceil(Math.max(...xs, ...ys));
+  const X = v => l + (v - lo) / (hi - lo) * (W - l - r), Y = v => H - b - (v - lo) / (hi - lo) * (H - t - b);
+  const passo = (hi - lo) > 30 ? 10 : 5;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${rotulo}: 1º turno contra 2º turno">`;
+  for (let g = Math.ceil(lo / passo) * passo; g <= hi; g += passo) {
+    s += `<line x1="${l}" x2="${W - r}" y1="${Y(g)}" y2="${Y(g)}" stroke="#26332e"/><text x="${l - 6}" y="${Y(g) + 4}" text-anchor="end">${g}</text>`;
+    s += `<line x1="${X(g)}" x2="${X(g)}" y1="${t}" y2="${H - b}" stroke="#26332e"/><text x="${X(g)}" y="${H - b + 16}" text-anchor="middle">${g}</text>`;
+  }
+  s += `<text x="${(l + W - r) / 2}" y="${H - 4}" text-anchor="middle">1º turno</text>`;
+  s += `<text transform="translate(12 ${(t + H - b) / 2}) rotate(-90)" text-anchor="middle">2º turno</text>`;
+  pares.forEach(p => {
+    const on = p[1] === ano;
+    s += `<circle cx="${X(p[ix])}" cy="${Y(p[iy])}" r="${on ? 5.5 : 4}" fill="${on ? '#eaf1ee' : '#43c493'}" fill-opacity="${on ? .95 : .35}"><title>${esc(nome(p[0]))} ${p[1]}: ${num(p[ix])} e ${num(p[iy])}</title></circle>`;
+  });
+  s += '</svg>';
+  el.innerHTML = s;
+}
+
+function habilidade() {
+  const h = D.habilidade, n2 = v => (v < 0 ? '−' : '') + num(Math.abs(v), 2), f = c => `correlação de ${n2(c.r)}, com faixa de 90% entre ${n2(c.ic90[0])} e ${n2(c.ic90[1])}`;
+  dispersao($('h1'), h.pares_turnos, 2, 3, "Pontos acima do esperado depois dos 75'");
+  dispersao($('h2'), h.pares_turnos, 4, 5, "Pontos até os 75'");
+  $('h1-sub').textContent = `Correlação ${n2(h.turnos_extra.r)}. Em branco, ${ano}.`;
+  $('h2-sub').textContent = `Correlação ${n2(h.turnos_pontos75.r)}. Em branco, ${ano}.`;
+  const vr = h.desvio_real ** 2, va = h.desvio_acaso ** 2;
+  $('hab-texto').innerHTML = `<p>A nuvem da esquerda não tem direção: quem rendeu acima do esperado no fim dos jogos do 1º turno não repetiu no 2º: ${f(h.turnos_extra)}. De uma temporada para a seguinte, o quadro é o mesmo: ${f(h.anos_extra)}. Já os pontos até os 75' se repetem (${num(h.turnos_pontos75.r, 2)} entre turnos e ${num(h.anos_pontos75.r, 2)} entre temporadas).</p>
+    <p>Sorteando cada jogo a partir do placar aos 75', o acaso sozinho espalharia os times em ±${num(h.desvio_acaso)} pontos por temporada; o espalhamento real é de ±${num(h.desvio_real)}. Ou seja, cerca de ${pct(va / vr)} da variação no fim dos jogos é o que se esperaria por sorte. A parte que sobra é pequena e se explica, em boa medida, pela força dos elencos.</p>
+    <p><b>Para a torcida:</b> um time que "não sabe segurar resultado" num turno tem tudo para se comportar como a média no seguinte. Para o técnico, o número de uma temporada de fim de jogo não é evidência de problema mental ou físico sem olhar os jogos.</p>`;
+}
+
+function jogos() {
+  const ds = D.dramas.filter(j => j.ano === ano);
+  const times = [...new Set(ds.flatMap(j => [j.mandante, j.visitante]))].sort((a, b) => nome(a).localeCompare(nome(b), 'pt'));
+  const atual = $('f-time').value;
+  $('f-time').innerHTML = '<option value="">Todos</option>' + times.map(t => `<option value="${esc(t)}"${t === atual ? ' selected' : ''}>${esc(nome(t))}</option>`).join('');
+  const sel = $('f-time').value;
+  const lista = ds.filter(j => !sel || j.mandante === sel || j.visitante === sel).sort((a, b) => b.data.localeCompare(a.data));
+  $('j-titulo').textContent = `${ds.length} jogos mudaram de resultado depois dos 75' em ${ano}`;
+  $('jogos').innerHTML = lista.map(j => `<div class="jogo"><div class="pl"><span>${esc(nome(j.mandante))} x ${esc(nome(j.visitante))}</span><span>${j.placar[0]} x ${j.placar[1]}</span></div>
+    <div class="m">${dataBR(j.data)}${j.rodada ? ` · ${j.rodada}ª rodada` : ''} · aos 75': ${j.placar75[0]} x ${j.placar75[1]} · <b>${j.gols_fim.map(g => esc(g.replace(' M', ' (' + nome(j.mandante) + ')').replace(' V', ' (' + nome(j.visitante) + ')'))).join(', ')}</b></div></div>`).join('');
+}
+
+function historico() {
+  const l = D.historico.filter(h => h.temporadas >= 3).sort((a, b) => b.extra - a.extra);
+  const m = Math.max(...l.map(x => Math.abs(x.extra)));
+  const x = v => (v + m) / (2 * m) * 100;
+  $('hist').innerHTML = l.map(h => {
+    const a = x(Math.min(0, h.extra)), b = x(Math.max(0, h.extra));
+    return `<div class="br"><span class="n">${esc(nome(h.time))} (${h.temporadas})</span><div class="trilho"><span class="zero" style="left:50%"></span><span class="bar" style="left:${a}%;width:${Math.max(b - a, .6)}%;background:${h.extra >= 0 ? 'var(--accent)' : 'var(--hot)'}"></span></div><span class="v ${cls(h.extra)}">${sinal(h.extra)}</span></div>`;
+  }).join('') + `<p class="nota">Só times com 3 temporadas ou mais na Série A entre 2020 e 2026.</p>`;
+}
+
+function porAno() {
+  $('t-titulo').textContent = `${ano}: quem ganha e quem perde no fim`;
+  tabela(); faixas(); ligaNum(); habilidade(); jogos();
+}
+
+function cabecalho() {
+  const h = D.habilidade, Ls = Object.values(D.liga);
+  const gols = Ls.reduce((s, x) => s + x.gols, 0), fim = Ls.reduce((s, x) => s + x.pct_gols_fim * x.gols, 0);
+  const jogos = Ls.reduce((s, x) => s + x.jogos, 0), mudou = Ls.reduce((s, x) => s + x.jogos_mudaram_depois75, 0);
+  $('manchete').textContent = 'Saber fechar jogo é mais sorte do que talento';
+  $('kpis').innerHTML = [
+    [pct(fim / gols), "dos gols saem depois dos 75', de 2020 a 2026"],
+    [pct(mudou / jogos), "dos jogos mudam de resultado depois dos 75'"],
+    [num(h.turnos_extra.r, 2), "de correlação entre o rendimento no fim do jogo do 1º e do 2º turno"],
+    [num(h.turnos_pontos75.r, 2), "de correlação para os pontos até os 75', que refletem a força do time"],
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  document.querySelectorAll('.texto p').forEach(p => { p.innerHTML = p.innerHTML.replace('${N}', jogos.toLocaleString('pt-BR')); });
+}
+
+fetch('dados.json').then(r => r.json()).then(d => {
+  D = d;
+  $('atualizado').textContent = 'Atualizado em ' + dataBR(d.gerado_em);
+  $('f-time').addEventListener('input', jogos);
+  cabecalho(); anos(); historico(); porAno();
+}).catch(() => { $('manchete').textContent = 'Não foi possível carregar os dados'; });
+</script>
+<script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
