@@ -66,6 +66,7 @@ td.d{font-weight:600}
 .jogo .pl{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
 .jogo .pl span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
 .jogo .m{color:var(--muted);font-size:13px;margin-top:4px}
+.jogo .tg{font-size:12px;font-weight:600;color:var(--late);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
 .jogo .m b{color:var(--late);font-weight:600}
 .texto{max-width:72ch}
 .texto p,.texto li{margin:10px 0}
@@ -127,7 +128,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 <section class="band">
  <div class="wrap">
   <h2 id="j-titulo">Jogos decididos depois dos 75'</h2>
-  <p class="intro">Jogos cujo resultado mudou depois dos 75 minutos: viradas, empates arrancados no fim e vitórias que escaparam. Em roxo, os gols do fim.</p>
+  <p class="intro">Jogos em que algum gol depois dos 75 minutos mudou quem estava vencendo, mesmo que no fim o resultado tenha voltado ao dos 75' ("vai e volta"). Em roxo, os gols do fim.</p>
   <div class="filtro"><label for="f-time">Time</label><select id="f-time"></select></div>
   <div class="jogos" id="jogos"></div>
  </div>
@@ -232,7 +233,8 @@ function faixas() {
 function ligaNum() {
   const L = D.liga[ano];
   $('liga-num').innerHTML = [
-    [L.jogos_mudaram_depois75, `jogos mudaram de resultado depois dos 75' (${pct(L.jogos_mudaram_depois75 / L.jogos)})`],
+    [L.jogos_decididos_depois75, `jogos decididos depois dos 75': um gol no fim mudou quem vencia`],
+    [L.jogos_mudaram_depois75, `terminaram com resultado diferente do que tinham aos 75' (${pct(L.jogos_mudaram_depois75 / L.jogos)})`],
     [L.jogos_mudaram_acrescimos, 'jogos mudaram de resultado nos acréscimos do 2º tempo'],
     [pct(L.vencendo_por_1_aos75_venceu), "dos times que venciam por 1 gol aos 75' ganharam o jogo"],
     [L.acrescimo_medio_2t == null ? '–' : num(L.acrescimo_medio_2t) + ' min', 'de acréscimo médio no 2º tempo'],
@@ -279,8 +281,8 @@ function jogos() {
   $('f-time').innerHTML = '<option value="">Todos</option>' + times.map(t => `<option value="${esc(t)}"${t === atual ? ' selected' : ''}>${esc(nome(t))}</option>`).join('');
   const sel = $('f-time').value;
   const lista = ds.filter(j => !sel || j.mandante === sel || j.visitante === sel).sort((a, b) => b.data.localeCompare(a.data));
-  $('j-titulo').textContent = `${ds.length} jogos mudaram de resultado depois dos 75' em ${ano}`;
-  $('jogos').innerHTML = lista.map(j => `<div class="jogo"><div class="pl"><span>${esc(nome(j.mandante))} x ${esc(nome(j.visitante))}</span><span>${j.placar[0]} x ${j.placar[1]}</span></div>
+  $('j-titulo').textContent = `${ds.length} jogos decididos depois dos 75' em ${ano}`;
+  $('jogos').innerHTML = lista.map(j => `<div class="jogo"><div class="tg">${esc(j.tipo)}</div><div class="pl"><span>${esc(nome(j.mandante))} x ${esc(nome(j.visitante))}</span><span>${j.placar[0]} x ${j.placar[1]}</span></div>
     <div class="m">${dataBR(j.data)}${j.rodada ? ` · ${j.rodada}ª rodada` : ''} · aos 75': ${j.placar75[0]} x ${j.placar75[1]} · <b>${j.gols_fim.map(g => esc(g.replace(' M', ' (' + nome(j.mandante) + ')').replace(' V', ' (' + nome(j.visitante) + ')'))).join(', ')}</b></div></div>`).join('');
 }
 
